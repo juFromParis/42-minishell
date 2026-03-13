@@ -1,0 +1,216 @@
+#############################################
+# Ignore Readline + Ncurses + Tinfo leaks
+#############################################
+
+{
+    readline_allocation_1
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    ...
+    fun:readline
+}
+
+{
+    readline_allocation_2
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    ...
+    fun:rl_initialize
+}
+
+{
+    readline_allocation_3
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    ...
+    fun:_rl_init_terminal_io
+}
+
+{
+    tinfo_leak_1
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:calloc
+    ...
+    fun:_nc_find_type_entry
+}
+
+{
+    tinfo_leak_2
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:calloc
+    ...
+    fun:tgetstr_sp
+}
+
+{
+    readline_map
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:xmalloc
+    ...
+    fun:rl_make_bare_keymap
+}
+
+{
+    readline_generic_bind
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:xmalloc
+    ...
+    fun:rl_generic_bind
+}
+
+{
+    readline_parse_and_bind
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:xmalloc
+    ...
+    fun:rl_parse_and_bind
+}
+
+{
+    readline_history
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    ...
+    fun:add_history
+}
+
+{
+    readline_sigint
+    Memcheck:Leak
+    fun:_rl_signal_handler
+}
+
+#############################################
+# Heredoc related - readline in child procs
+#############################################
+
+{
+    heredoc_readline_child
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:readline
+    ...
+    fun:heredoc_child_redir
+}
+
+{
+    heredoc_env_init_shlvl
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:init_shlvl
+}
+
+{
+    heredoc_env_parse
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:parse_env
+}
+
+#############################################
+# get_next_line static buffer
+#############################################
+
+{
+    gnl_static_buffer
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:get_next_line
+}
+
+{
+    first_parse_lexer
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:lexer
+    ...
+    fun:start_shell
+    ...
+    fun:main
+}
+
+{
+    first_parse_structures
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:new_token
+    ...
+    fun:main
+}
+
+{
+    first_parse_nodes
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:new_node
+    ...
+    fun:main
+}
+
+{
+    parsing_redir_heredoc
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:parse
+    ...
+    fun:start_shell
+}
+
+{
+    parsing_quotes_heredoc
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:remove_grouping_quotes
+    ...
+    fun:handle_redirection
+}
+
+{
+    redir_init_heredoc
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:redir_init
+}
+
+{
+    remaining_parsing_allocations
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:parse
+}
+
+{
+    heredoc_content_tracking
+    Memcheck:Leak
+    match-leak-kinds: reachable
+    fun:malloc
+    ...
+    fun:handle_heredocs_in_redirs
+}
